@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skull-mailcheck"
+version = "0.1.0"
+description = "Grade a domain's email security - SPF, DMARC, DKIM, MX, MTA-STS, TLS-RPT - from public DNS. Read-only."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [{ name = "skull (adris.tech)" }]
+keywords = ["email", "spf", "dmarc", "dkim", "dns", "email-security", "deliverability", "spoofing", "security"]
+dependencies = ["dnspython>=2.4"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: System Administrators",
+  "License :: OSI Approved :: Apache Software License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Communications :: Email",
+  "Topic :: Security",
+]
+
+[project.urls]
+Homepage = "https://www.adris.tech/skull"
+Source = "https://github.com/skull-org/skull-mailcheck"
+Issues = "https://github.com/skull-org/skull-mailcheck/issues"
+
+[project.scripts]
+skull-mailcheck = "skull_mailcheck.__main__:main"
+
+[tool.setuptools]
+packages = ["skull_mailcheck"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
